@@ -1,6 +1,7 @@
 # Detailed electronics block diagram (v3.1)
 
-![Detailed electronics block diagram v3.1](block_diagram_v3.1.png)
+![Detailed electronics block diagram v3.1](<img width="3524" height="2044" alt="image" src="https://github.com/user-attachments/assets/274ecfe7-fce4-49a9-8182-02b7ccecaee9" />
+)
 
 **Version:** v3.1 draft, 17.12.2026. Diagram by Athul (Team B).
 
