@@ -1,68 +1,87 @@
-# Thrust, weight, current and flight time
+# Weight, thrust, current and flight time
 
-**Status:** estimate, 17.12.2026. Design: 10 x 4.5" propellers, 4 x 2212 1000KV motors, 3S main battery, separate 2S electronics battery.
+**Status:** 18.12.2026, for wiring diagram v5 (one 3S 5000 mAh battery). Weights come from the parts list; about 75 g of small parts are estimates.
 
 ## Method
-1. Add up the weight of all parts and add a 10 % safety margin.
-2. Check the thrust: the motors together must lift at least **2 times** the take-off weight (thrust-to-weight ratio of at least 2:1).
-3. Estimate the hover power from the motor's test data. Power rises with thrust^1.5:
-   `P_hover = P_test x (T_hover / T_test)^1.5`
-4. Current = power / battery voltage (11.1 V).
-5. Flight time = 80 % of the battery's energy / (hover power x 1.2). The extra 20 % is for wind and movement.
+1. Add up the weight of all parts.
+2. Check the thrust: the motors together must lift at least **2 times** the take-off weight, plus a 10 % margin.
+3. Hover power from the motor's test data. Power rises with thrust^1.5:
+   `P_hover = motors x P_max x (T_hover / T_max)^1.5`
+4. Add the electronics (about 2.5 W, through regulators that are about 88 % efficient).
+5. Current = power / battery voltage (11.1 V).
+6. Flight time = 80 % of the battery's energy / (hover power x 1.2). The extra 20 % is for wind, climbing and moving.
 
-**Motor test data** (2212 1000KV, 10 x 4.5" prop, 11.1 V): 885 g thrust, 15.6 A, 173 W.
+**Motor test data** (A2212 1000KV, 10 x 4.5" prop, 11.1 V): 885 g thrust, 15.6 A, 173 W at full throttle.
 
 ## Weight
-| Component | Weight (g) | Source |
-|---|---|---|
-| Frame, 3D-printed | 400 | Assumption, Team A to confirm |
-| Main battery, 3S | 346 / 420 / 560 | 5000 mAh: manufacturer; 6000 and 8000 mAh: estimates |
-| 4 motors, 2212 1000KV | 208 | 4 x 52 g, estimate |
-| Wiring, XT60 plug, capacitor | 50 | Estimate |
-| 4 propellers | 40 | Estimate |
-| Electronics battery, 2S 1000 mAh | 55 | Estimate |
-| Flight controller + ESC | 35 | Estimate |
-| Screws and standoffs | 30 | Estimate |
-| ESP32 + microSD reader | 15 | Estimate |
-| GPS + compass | 10 | Datasheet, rounded up |
-| CO2 sensor (SCD30) + cable | 10 | Datasheet, rounded up |
-| RC receiver + cable | 5 | Datasheet, rounded up |
-| **Everything except frame and main battery** | **458** | |
+| Part | Qty | Each (g) | Total (g) | Source |
+|---|---|---|---|---|
+| Battery, 3S 5000 mAh | 1 | 346 | 346 | Manufacturer |
+| Motors | 4 | 49 | 196 | Shop |
+| Propellers | 4 | 9.8 | 39.2 | Shop |
+| 4-in-1 ESC | 1 | 16.6 | 16.6 | Shop |
+| ESC capacitor + XT60 lead | 1 | 14 | 14 | Estimate |
+| Prop adapters | 4 | 3 | 12 | Estimate |
+| ESP32 | 1 | 10 | 10 | Shop (with packaging) |
+| Flight controller | 1 | 9 | 9 | Shop |
+| GPS + compass | 1 | 7.7 | 7.7 | Shop |
+| microSD module | 1 | 5 | 5 | Shop (with packaging) |
+| SCD30 | 1 | 4 | 4 | Estimate |
+| RC receiver | 1 | 2.2 | 2.2 | Manufacturer |
+| 5 V regulator | 1 | 1 | 1 | Manufacturer |
+| microSD card | 1 | 0.5 | 0.5 | |
+| Wires, heat shrink, jumpers | | | 35 | Estimate |
+| Standoffs and screws | | | 8 | Estimate |
+| Battery strap | | | 5 | Estimate |
+| **Everything except the frame** | | | **711** | |
+| Frame, 3D-printed | | | 400 | Assumption, Team A to confirm |
+| **Take-off weight** | | | **1111** | |
 
-## Results
-| Main battery | Weight with 10 % margin | Weight force | Thrust-to-weight | Hover power (motors) | Hover current | Flight time |
-|---|---|---|---|---|---|---|
-| 3S 5000 mAh | 1324 g | 13.0 N | 2.67:1 | 158 W | 14.3 A | about 14 min |
-| 3S 6000 mAh | 1406 g | 13.8 N | 2.52:1 | 173 W | 15.6 A | about 15.5 min |
-| 3S 8000 mAh | 1560 g | 15.3 N | 2.27:1 | 202 W | 18.2 A | about 17.5 min |
+## Results (400 g frame)
+| | Value |
+|---|---|
+| Take-off weight | 1111 g (10.9 N) |
+| Maximum thrust | 4 x 885 g = 3540 g = **34.7 N** |
+| Thrust-to-weight | **3.19 : 1** (target 2 : 1) |
+| Hover thrust per motor | 278 g, 31 % of maximum |
+| Hover power | 122 W (motors) + 3 W (electronics) = **125 W** |
+| Hover current | **11.2 A** from the battery, 2.7 A per motor |
+| Battery energy | 55.5 Wh, of which 44.4 Wh usable (80 %) |
+| **Flight time** | **about 17.8 min** (with 20 % reserve) |
+| Measuring points per flight | about 14 (1 min each, 3 min for take-off, moving and landing) |
+| Full-throttle current | 4 x 15.6 A = 62.4 A |
+| Battery maximum current | 60C x 5 Ah = 300 A |
+| ESC headroom | 45 A / 15.6 A = 2.9 times |
+| **Maximum frame weight** | **about 900 g** (keeps 2 : 1 + 10 % margin) |
 
-## Thrust as a force
-- Maximum thrust per motor: 0.885 kg x 9.81 m/s^2 = **8.68 N**
-- All four motors: **34.7 N**
-- To hover, the thrust must equal the weight force (13.0 to 15.3 N). The rest is reserve for climbing and wind.
+## Flight time by frame weight
+| Frame | Take-off weight | Thrust-to-weight | Hover power | Flight time |
+|---|---|---|---|---|
+| 300 g | 1011 g | 3.50 | 108 W | 20.5 min |
+| 400 g | 1111 g | 3.19 | 125 W | 17.8 min |
+| 500 g | 1211 g | 2.92 | 141 W | 15.7 min |
+| 600 g | 1311 g | 2.70 | 159 W | 14.0 min |
+| 700 g | 1411 g | 2.51 | 177 W | 12.5 min |
 
-## Maximum current
-- Full throttle: 4 x 15.6 A = **62.4 A**
-- ESC rating: 45 A per motor, so about 3 times the margin
-- Battery load: 12.5C (5000 mAh), 10.4C (6000 mAh), 7.8C (8000 mAh). Normal 3S batteries are rated 25C to 60C.
+## If the motors are weaker
+Sellers of the cheaper A2212 motors give about **800 g** thrust per motor. With 800 g and a 400 g frame:
+- Thrust-to-weight: about **2.9 : 1**
+- Flight time: still about **17.7 min**
+- Maximum frame weight drops to about **745 g**
 
-## Electronics battery (2S, 7.4 V, about 1000 mAh)
-- Load (worst case): flight controller, receiver, GPS, ESP32, CO2 sensor and microSD card, about 4 to 5 W
-- Runtime: about **1 to 1.5 hours**, much longer than one flight
-- The flight controller needs at least 6 V. Set a low-voltage warning, because a nearly empty 2S battery gives about 6.4 V.
+The generic A2212/13T is rated about 12–13 A for 60 s and 150 W. Hovering only needs about 2.7 A per motor, but avoid long full-throttle climbs.
 
-## Maximum frame weight
-For a ratio of 2:1, the take-off weight may be at most 3540 g / 2 = 1770 g (1609 g before the margin). So the frame may weigh at most:
-- **805 g** with 3S 5000 mAh
-- **731 g** with 3S 6000 mAh
-- **591 g** with 3S 8000 mAh
+## Why one 3S battery (v5)
+- The motors need 3S: on 2S they would give only about 44 % of the thrust.
+- A higher voltage means less current for the same power, so less is lost in wires and connectors.
+- Stepping 11 V down to 5 V with a switching regulator loses only about 0.3 W. Carrying a separate 50 g 2S battery would cost about 9 W more hover power.
 
 ## Open points
 - [ ] Get the real frame weight from Team A
-- [ ] Decide the main battery size
 - [ ] Weigh the real parts when they arrive and update this estimate
-- [ ] Measure one motor's thrust and current, especially with our own propellers
+- [ ] Measure one motor's thrust and current on a scale
 
 ## Sources
 - Battery (Gens Ace 3S 5000 mAh): https://gensace.de/products/gens-ace-g-tech-5000mah-11-1v-60c-3s1p-short-size-lipo-with-xt60-plug
-- SCD30: https://sensirion.com/products/catalog/SCD30
+- Flight controller and ESC sizes and weights: https://www.rotorama.com/product/micoair-h743-v2, https://www.rotorama.com/product/flyingrc-4in1-am32-esc-45a
+- Pololu D24V10F5: https://www.pololu.com/product/2831
